@@ -32,7 +32,7 @@ jobs:
 
       - name: Check architectures
         run: |
-          APP="dist/LUTHFI WIRELES ERASE PASCODE V1.1.app/Contents/MacOS/LuthfiEraseWireless"
+          APP="dist/LUTHFI WIRELES ERASE PASCODE V1.1 - REGISTRASI.app/Contents/MacOS/LuthfiEraseWireless"
           lipo -info "$APP"
           ARCHS="$(lipo -archs "$APP")"
           echo "Architectures: $ARCHS"
@@ -43,7 +43,7 @@ jobs:
       - name: Upload pkg artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LUTHFI-WIRELES-ERASE-PASCODE-V1.1-pkg
+          name: LUTHFI-WIRELES-ERASE-PASCODE-V1.1-REGISTRASI-pkg
           path: dist/*.pkg
           if-no-files-found: error
 

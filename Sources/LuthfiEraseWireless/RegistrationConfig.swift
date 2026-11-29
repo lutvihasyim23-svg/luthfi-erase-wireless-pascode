@@ -1,16 +1,15 @@
 import Foundation
 
-enum LicenseConfig {
-    // Worker lisensi LUTHFI. Bisa diganti lewat Deployment nanti.
+enum RegistrationConfig {
     static let defaultEndpoint = "https://luthfi-license.mzvalent487.workers.dev"
 
-    // 0 = pilih service otomatis dari Worker.
+    // 0 = choose the service automatically from the Worker.
     static let serviceID = 0
 
-    // Ed25519 public key (raw 32 bytes, base64). Aman ditanam di aplikasi.
+    // Ed25519 public key (raw 32 bytes, base64). Safe to embed in the app.
     static let publicKeyBase64 = "qVOvWaS7XBK64/7we7sXP4rWIhomghoNYW2qlaa9j0Q="
 
-    private static let endpointKey = "luthfiLicenseEndpoint"
+    private static let endpointKey = "luthfiRegistrationEndpoint"
 
     static var endpointBase: String {
         let saved = UserDefaults.standard.string(forKey: endpointKey)

@@ -1,26 +1,28 @@
-LUTHFI WIRELES ERASE PASCODE V1.1
-Chipset A17+ suport
+LUTHFI WIRELES ERASE PASCODE V1.1 ? REGISTRASI
+Chipset A17+ supported
 
 ON MAC:
-1. Double-click "LUTHFI WIRELES ERASE PASCODE V1.1.pkg" and install it.
-2. The app will be in /Applications.
+1. Install "LUTHFI WIRELES ERASE PASCODE V1.1 - REGISTRASI.pkg".
+2. Open the app from /Applications. If macOS blocks it, right-click -> Open.
 
-USING THE APP:
-3. iPhone/iPad: connect power -> Recovery -> a 6-digit code appears on screen.
-4. Open the app -> press [Scan] -> the UUID fills automatically.
-5. Press [Check License] -> status must be AUTHORIZED.
-6. Enter the 6-digit code -> tick "I am the owner / authorized to erase".
-7. Press [VERIFY & ERASE] ONCE. Do not repeat if it times out.
-8. Wait for the device to reboot.
+FIRST TIME:
+3. The app logs the Mac Serial and shows REGISTRASI status.
+4. Click Copy Serial. Send that Mac Serial to the administrator for approval.
+5. Erase stays locked until the status shows REGISTERED.
+
+DAILY USE:
+6. iPhone/iPad: connect power -> Recovery mode. A six-digit code appears on the device screen.
+7. Click Start Scan. The nearest RECOVERY device (actionType 37) is auto-selected. Tap another row to change it.
+8. Click Reboot or Erase All Content once.
+9. In the dialog "Authentication Required", enter the six-digit code from the device screen, then click Verify. Cancel aborts.
+10. The helper sends one command only: NeRDCommandReboot or NeRDCommandEACS. Wait for the device to reboot.
+
+BUTTONS: Start Scan | Selftest | Reboot | Erase All Content
 
 NOTES:
-- For your own devices only. Activation Lock is not bypassed.
-- Plain UI, no decorative colours. Logo is the app icon and in the header.
-- WhatsApp support button opens wa.me/6281515202229.
-- Requires macOS 11 Big Sur or newer.
-- If macOS blocks the app, right-click the app -> Open.
-
-SHARING:
-9. Send the .pkg file. On their Mac: right-click -> Open -> Install.
+- Owner devices only. Activation Lock is not bypassed.
+- Do not repeat the command if it times out. Scan again after reconnecting.
+- macOS 11+, universal (arm64 + x86_64), ad-hoc signed, not notarized.
+- WhatsApp support: wa.me/6281515202229.
 
 All data will be erased. The iOS version is not guaranteed to change.

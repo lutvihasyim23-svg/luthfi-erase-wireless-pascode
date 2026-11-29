@@ -1,0 +1,23 @@
+REGISTRASI SERVER ? CATATAN OWNER
+==================================
+
+Endpoint : https://luthfi-license.mzvalent487.workers.dev
+Admin    : https://luthfi-license.mzvalent487.workers.dev/admin
+
+Kunci REGISTRASI adalah Mac Serial (IOPlatformSerialNumber).
+UUID BLE hanya dipakai sebagai target koneksi Erase/Reboot.
+
+API cek oleh app:
+  GET /check.php?Service=<id>&serial=<MAC_SERIAL>&t=<unix_time>
+
+Status balasan: AUTHORIZED | NOT_REGISTERED | EXPIRED | INVALID_SERIAL
+
+Token ditandatangani Ed25519 dengan private key yang hanya disimpan
+di Cloudflare Worker Secret. App menyimpan public key saja.
+
+Rahasia tidak pernah dikirim ke reseller:
+- Cloudflare Worker Secret: LICENSE_SIGNING_PRIVATE_KEY, ADMIN_TOKEN, GSM credentials
+- GitHub Secret untuk deploy: CLOUDFLARE_API_TOKEN
+
+Admin menyetujui dengan memasukkan Mac Serial pada kolom
+"Mac Serial / UUID BLE". Halaman admin memakai header X-Admin-Token.
