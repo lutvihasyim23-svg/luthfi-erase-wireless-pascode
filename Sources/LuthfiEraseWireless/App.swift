@@ -271,13 +271,26 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("ACTIVITY")
                 .font(.system(size: 11, weight: .semibold))
-            TextEditor(text: .constant(log))
-                .font(.system(size: 11, design: .monospaced))
-                .disabled(true)
-                .frame(minHeight: 170)
-                .padding(6)
-                .background(Color(NSColor.textBackgroundColor))
-                .border(Color(NSColor.separatorColor), width: 1)
+            ScrollView {
+                ScrollViewReader { proxy in
+                    Text(log)
+                        .font(.system(size: 11, design: .monospaced))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .id("logBottom")
+                        .onAppear {
+                            proxy.scrollTo("logBottom", anchor: .bottom)
+                        }
+                        .onChange(of: log) { _ in
+                            DispatchQueue.main.async {
+                                proxy.scrollTo("logBottom", anchor: .bottom)
+                            }
+                        }
+                }
+            }
+            .frame(height: 170)
+            .padding(6)
+            .background(Color(NSColor.textBackgroundColor))
+            .border(Color(NSColor.separatorColor), width: 1)
         }
     }
 
