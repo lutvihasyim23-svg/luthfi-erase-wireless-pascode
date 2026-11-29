@@ -18,6 +18,27 @@ private struct Candidate: Identifiable, Hashable {
     var id: String { uuid }
 }
 
+private struct NeutralButtonStyle: ButtonStyle {
+    let primary: Bool
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 12, weight: primary ? .semibold : .regular))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(Color(NSColor.controlBackgroundColor))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 4)
+                    .stroke(Color(NSColor.separatorColor), lineWidth: 1)
+            )
+            .opacity(isEnabled ? 1.0 : 0.45)
+    }
+}
+
 struct ContentView: View {
     @State private var uuid: String = ""
     @State private var candidates: [Candidate] = []
@@ -168,8 +189,7 @@ struct ContentView: View {
                     .font(.system(size: 12, design: .monospaced))
 
                 Button("Scan") { scan() }
-                    .controlSize(.small)
-                    .disabled(isRunning)
+                                        .disabled(isRunning)
             }
 
             if candidates.count > 1 {
@@ -198,11 +218,9 @@ struct ContentView: View {
 
             HStack(spacing: 14) {
                 Button("Copy UUID") { copyUUID() }
-                    .controlSize(.small)
-                    .disabled(!uuidValid)
+                                        .disabled(!uuidValid)
                 Button("Check License") { checkLicense() }
-                    .controlSize(.small)
-                    .disabled(!uuidValid || license.state == .checking)
+                                        .disabled(!uuidValid || license.state == .checking)
                 Text(statusLine)
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
@@ -226,9 +244,13 @@ struct ContentView: View {
 
     private var actionSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button("VERIFY & ERASE") { erase() }
-                .buttonStyle(.borderedProminent)
-                .disabled(!canErase)
+            Button {
+                erase()
+            } label: {
+                Text("VERIFY & ERASE").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(NeutralButtonStyle(primary: true))
+            .disabled(!canErase)
 
             Button("Clear") {
                 uuid = ""
@@ -236,8 +258,7 @@ struct ContentView: View {
                 isOwner = false
                 candidates = []
             }
-            .buttonStyle(.bordered)
-            .controlSize(.small)
+            .buttonStyle(NeutralButtonStyle(primary: false))
             .disabled(isRunning)
 
             Text("One EACS command. Do not repeat if it times out or the connection drops.")
