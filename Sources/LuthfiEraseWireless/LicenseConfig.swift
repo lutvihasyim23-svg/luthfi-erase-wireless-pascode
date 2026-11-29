@@ -2,7 +2,7 @@ import Foundation
 
 enum LicenseConfig {
     // Worker lisensi LUTHFI. Bisa diganti lewat Deployment nanti.
-    static let defaultEndpoint = "https://luthfi-license.iapro-license-worker.workers.dev"
+    static let defaultEndpoint = "https://luthfi-license.mzvalent487.workers.dev"
 
     // 0 = pilih service otomatis dari Worker.
     static let serviceID = 0
