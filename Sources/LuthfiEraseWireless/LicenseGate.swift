@@ -105,7 +105,7 @@ final class LicenseGate: ObservableObject {
 
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
         request.httpMethod = "GET"
-        request.setValue("iAPro/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("LUTHFI/1.1", forHTTPHeaderField: "User-Agent")
 
         URLSession.shared.dataTask(with: request) { data, response, error in
             let http = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -220,7 +220,7 @@ final class LicenseGate: ObservableObject {
     private static func cacheURL() -> URL {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         return support
-            .appendingPathComponent("iAPro", isDirectory: true)
+            .appendingPathComponent("LUTHFI", isDirectory: true)
             .appendingPathComponent("license.json", isDirectory: false)
     }
 

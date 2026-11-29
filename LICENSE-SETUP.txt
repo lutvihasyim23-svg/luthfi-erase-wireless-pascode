@@ -13,7 +13,7 @@ ALUR SINGKAT
 4. Worker menyimpan UUID + membuat order GSM Theme otomatis.
 5. App klik "Check License" -> server jawab AUTHORIZED + token.
 6. Token disimpan di:
-   ~/Library/Application Support/iAPro/license.json
+   ~/Library/Application Support/LUTHFI/license.json
 7. "2. Erase Data" aktif selama token masih berlaku.
 
 OFFLINE
@@ -25,7 +25,7 @@ FIELD "LICENSE SERVER URL"
 --------------------------
 Isi dengan alamat Cloudflare Worker, misalnya:
 
-https://iapro-license-xxxxx.<subdomain>.workers.dev
+https://luthfi-license.<subdomain>.workers.dev
 
 Nilai disimpan di UserDefaults, jadi tidak perlu build ulang saat alamat berubah.
 

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>local.iapro.basicconfig</string>
+	<string>local.luthfi.basicconfig</string>
 	<key>CFBundleName</key>
 	<string>Luthfi BasicConfig</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>

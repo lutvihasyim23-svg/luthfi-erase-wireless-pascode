@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>local.iapro.eraserpasscode</string>
-<key>CFBundleName</key><string>iAPro V1.0 Eraser Passcode</string>
-<key>CFBundleDisplayName</key><string>iAPro V1.0 Eraser Passcode</string>
+<key>CFBundleIdentifier</key><string>local.luthfi.eraserasepascode</string>
+<key>CFBundleName</key><string>LUTHFI WIRELES ERASE PASCODE V1.1</string>
+<key>CFBundleDisplayName</key><string>LUTHFI WIRELES ERASE PASCODE V1.1</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
 <key>CFBundleVersion</key><string>1</string>

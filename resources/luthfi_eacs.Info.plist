@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>local.iapro.eacs</string>
+	<string>local.luthfi.eacs</string>
 	<key>CFBundleName</key>
 	<string>Luthfi Erase</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
