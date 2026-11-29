@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key>
+  <string>LuthfiEraseWireless</string>
+  <key>CFBundleIdentifier</key>
+  <string>local.luthfi.eraserasepascode</string>
+  <key>CFBundleName</key>
+  <string>LUTHFI WIRELES ERASE PASCODE V1.1</string>
+  <key>CFBundleDisplayName</key>
+  <string>LUTHFI WIRELES ERASE PASCODE V1.1</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.1</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>11.0</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.utilities</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>This app scans for Nearby Recovery devices over Bluetooth LE with your permission.</string>
+  <key>NSBluetoothPeripheralUsageDescription</key>
+  <string>Required to find the device whose data you want to erase.</string>
+</dict>
+</plist>

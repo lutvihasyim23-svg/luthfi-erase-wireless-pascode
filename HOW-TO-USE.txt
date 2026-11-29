@@ -1,0 +1,26 @@
+LUTHFI WIRELES ERASE PASCODE V1.1
+Chipset A17+ suport
+
+ON MAC:
+1. Double-click "LUTHFI WIRELES ERASE PASCODE V1.1.pkg" and install it.
+2. The app will be in /Applications.
+
+USING THE APP:
+3. iPhone/iPad: connect power -> Recovery -> a 6-digit code appears on screen.
+4. Open the app -> press [Scan] -> the UUID fills automatically.
+5. Press [Check License] -> status must be AUTHORIZED.
+6. Enter the 6-digit code -> tick "I am the owner / authorized to erase".
+7. Press [VERIFY & ERASE] ONCE. Do not repeat if it times out.
+8. Wait for the device to reboot.
+
+NOTES:
+- For your own devices only. Activation Lock is not bypassed.
+- Plain UI, no decorative colours. Logo is the app icon and in the header.
+- WhatsApp support button opens wa.me/6281515202229.
+- Requires macOS 11 Big Sur or newer.
+- If macOS blocks the app, right-click the app -> Open.
+
+SHARING:
+9. Send the .pkg file. On their Mac: right-click -> Open -> Install.
+
+All data will be erased. The iOS version is not guaranteed to change.

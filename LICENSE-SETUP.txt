@@ -1,0 +1,36 @@
+IAPRO LICENSE SERVER - SETUP
+============================
+
+Aplikasi sekarang memiliki gerbang lisensi sebelum tombol "2. Erase Data".
+
+Fungsi Scan BLE, kode 6 digit, centang owner, dan perintah EACS TIDAK diubah.
+
+ALUR SINGKAT
+------------
+1. User klik "1. Scan BLE" -> UUID BLE muncul.
+2. User klik "Copy UUID" -> kirim UUID ke admin.
+3. Admin buka halaman /admin Worker -> input UUID -> Approve.
+4. Worker menyimpan UUID + membuat order GSM Theme otomatis.
+5. App klik "Check License" -> server jawab AUTHORIZED + token.
+6. Token disimpan di:
+   ~/Library/Application Support/iAPro/license.json
+7. "2. Erase Data" aktif selama token masih berlaku.
+
+OFFLINE
+-------
+- Token masih berlaku   -> app tetap jalan tanpa internet.
+- Token expired         -> Erase langsung terkunci. Scan tetap boleh.
+
+FIELD "LICENSE SERVER URL"
+--------------------------
+Isi dengan alamat Cloudflare Worker, misalnya:
+
+https://iapro-license-xxxxx.<subdomain>.workers.dev
+
+Nilai disimpan di UserDefaults, jadi tidak perlu build ulang saat alamat berubah.
+
+PENTING
+-------
+- Jangan masukkan ADMIN_TOKEN atau GSM API key ke aplikasi.
+- Semua rahasia hanya ada di Cloudflare Worker / GitHub Secrets.
+- Public key Ed25519 di Sources/LuthfiEraseWireless/LicenseConfig.swift aman.
