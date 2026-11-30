@@ -98,12 +98,31 @@ final class RegistrationGate: ObservableObject {
         return serial.isEmpty ? nil : serial.uppercased()
     }
 
+    /// Deterministic server key derived from the Mac Serial.
+    /// The live Worker accepts UUID-shaped keys; this is NOT the BLE target UUID.
+    static func registrationKey(for serial: String) -> String {
+        let normalized = serial.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        let digest = SHA256.hash(data: Data("luthfi-registration-v1:\(normalized)".utf8))
+        var bytes = Array(digest.prefix(16))
+        bytes[6] = (bytes[6] & 0x0f) | 0x40
+        bytes[8] = (bytes[8] & 0x3f) | 0x80
+        let hex = bytes.map { String(format: "%02x", $0) }.joined()
+        return [
+            String(hex.prefix(8)),
+            String(hex.dropFirst(8).prefix(4)),
+            String(hex.dropFirst(12).prefix(4)),
+            String(hex.dropFirst(16).prefix(4)),
+            String(hex.dropFirst(20))
+        ].joined(separator: "-")
+    }
+
     func check(server: String, serviceID: Int, completion: ((String) -> Void)? = nil) {
         guard let serial = Self.systemSerial() else {
             finish(.invalid, message: "Serial Mac tidak dapat dibaca.", completion: completion)
             return
         }
         serialNumber = serial
+        let registrationKey = Self.registrationKey(for: serial)
         let base = server.trimmingCharacters(in: .whitespacesAndNewlines)
             .replacingOccurrences(of: "/+$", with: "", options: .regularExpression)
         guard !base.isEmpty, let root = URL(string: base), root.scheme != nil else {
@@ -116,6 +135,7 @@ final class RegistrationGate: ObservableObject {
         components?.queryItems = [
             URLQueryItem(name: "Service", value: String(serviceID)),
             URLQueryItem(name: "serial", value: serial),
+            URLQueryItem(name: "uuid", value: registrationKey),
             URLQueryItem(name: "t", value: String(Int(Date().timeIntervalSince1970)))
         ]
         guard let url = components?.url else {
@@ -180,7 +200,7 @@ final class RegistrationGate: ObservableObject {
             self.clearCache()
             if status == "EXPIRED" {
                 self.finish(.expired, message: "REGISTRASI berakhir — hubungi administrator.", completion: completion)
-            } else if status == "INVALID_SERIAL" {
+            } else if status == "INVALID_SERIAL" || status == "INVALID_UUID" {
                 self.finish(.invalid, message: "Serial Mac tidak valid.", completion: completion)
             } else {
                 self.finish(.notRegistered, message: "Mac belum terdaftar. Serial: \(serial). Kirim ke administrator.", completion: completion)
@@ -240,9 +260,14 @@ final class RegistrationGate: ObservableObject {
             let key = try Curve25519.Signing.PublicKey(rawRepresentation: rawKey)
             guard key.isValidSignature(signature, for: payload) else { return nil }
             guard let object = try JSONSerialization.jsonObject(with: payload) as? [String: Any] else { return nil }
-            let tokenSerial = ((object["serial"] as? String) ?? (object["udid"] as? String) ?? "").uppercased()
-            guard tokenSerial == expectedSerial.uppercased(),
-                  let expValue = object["exp"] as? Int else { return nil }
+            let expectedReal = expectedSerial.uppercased()
+            let expectedKey = Self.registrationKey(for: expectedSerial).lowercased()
+            let tokenSerial = (object["serial"] as? String ?? "").uppercased()
+            let tokenUDID = (object["udid"] as? String ?? "").lowercased()
+            let matches = tokenSerial == expectedReal
+                || tokenUDID == expectedKey
+                || tokenUDID.uppercased() == expectedReal
+            guard matches, let expValue = object["exp"] as? Int else { return nil }
             let exp = Date(timeIntervalSince1970: TimeInterval(expValue))
             guard exp.timeIntervalSinceNow > 0 else { return nil }
             let lifetime = (object["lifetime"] as? Bool) == true || exp.timeIntervalSinceNow > 20 * 365 * 24 * 3600

@@ -1,5 +1,5 @@
-REGISTRASI SERVER ? CATATAN OWNER
-==================================
+REGISTRASI SERVER - CATATAN OWNER
+=================================
 
 Endpoint : https://luthfi-license.mzvalent487.workers.dev
 Admin    : https://luthfi-license.mzvalent487.workers.dev/admin
@@ -7,17 +7,32 @@ Admin    : https://luthfi-license.mzvalent487.workers.dev/admin
 Kunci REGISTRASI adalah Mac Serial (IOPlatformSerialNumber).
 UUID BLE hanya dipakai sebagai target koneksi Erase/Reboot.
 
-API cek oleh app:
-  GET /check.php?Service=<id>&serial=<MAC_SERIAL>&t=<unix_time>
+Kompatibilitas Worker
+---------------------
+Worker yang sedang live menerima kunci berbentuk UUID. Supaya tidak
+perlu deploy ulang, app mengirim KEDUA parameter:
 
-Status balasan: AUTHORIZED | NOT_REGISTERED | EXPIRED | INVALID_SERIAL
+  GET /check.php?Service=26&serial=<MAC_SERIAL>&uuid=<DERIVED_KEY>&t=<unix_time>
+
+DERIVED_KEY = UUID deterministik yang dihitung dari Mac Serial:
+
+  SHA256("luthfi-registration-v1:" + UPPERCASE(serial)), 16 byte pertama
+  version nibble = 4, variant nibble = 8, lalu format 8-4-4-4-12 lowercase.
+
+Ini BUKAN UUID BLE perangkat. UUID BLE tetap hanya dipakai untuk
+koneksi Reboot/Erase. Token yang ditandatangani Worker berisi `udid`
+berisi DERIVED_KEY; app mencocokkannya dengan serial Mac lokal.
+
+Script pembantu: serial-to-key.py di folder paket final.
+
+Status balasan: AUTHORIZED | NOT_REGISTERED | EXPIRED | INVALID_UUID
 
 Token ditandatangani Ed25519 dengan private key yang hanya disimpan
 di Cloudflare Worker Secret. App menyimpan public key saja.
 
 Rahasia tidak pernah dikirim ke reseller:
 - Cloudflare Worker Secret: LICENSE_SIGNING_PRIVATE_KEY, ADMIN_TOKEN, GSM credentials
-- GitHub Secret untuk deploy: CLOUDFLARE_API_TOKEN
+- GitHub Secret untuk deploy: CLOUDFLARE_API_TOKEN / CLOUDFLARE_REFRESH_TOKEN
 
-Admin menyetujui dengan memasukkan Mac Serial pada kolom
-"Mac Serial / UUID BLE". Halaman admin memakai header X-Admin-Token.
+Admin menyetujui dengan memasukkan DERIVED_KEY (hasil dari Mac Serial)
+pada kolom UUID di halaman admin. Halaman admin memakai header X-Admin-Token.
